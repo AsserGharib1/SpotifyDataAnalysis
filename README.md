@@ -1,43 +1,31 @@
-# Music Streaming Analytics — Web-Scraped Spotify Artist & Track Data
+# Music Streaming Analytics — Web-Scraped Spotify & Cross-Platform Data
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AsserGharib1/SpotifyDataAnalysis/blob/main/spotify_artists_analysis.ipynb)
 [![View on nbviewer](https://img.shields.io/badge/view%20full%20notebook-nbviewer-F37626?logo=jupyter&logoColor=white)](https://nbviewer.org/github/AsserGharib1/SpotifyDataAnalysis/blob/main/spotify_artists_analysis.ipynb)
 
+Exploratory analysis of top-streamed artists and tracks built on **live data scraped from the web** (kworb.net Spotify tables) with `requests` + `BeautifulSoup`, merged with a cross-platform track dataset, and interrogated through a set of concrete questions.
 
-Exploratory data analysis of top-streamed artists and tracks, built on live data **scraped and merged from multiple web sources** (kworb.net Spotify listener/stream tables) with `requests` + `BeautifulSoup`.
+## Questions answered (selection)
 
-## Analyses
-
-- Average Spotify streams per quarter across 14 years
-- Total engagement per platform over time (Spotify vs YouTube and others)
-- Explicit-content share among top-20 streamed tracks
-- 2018 vs 2024 cross-platform engagement comparison
-- Album vs single performance: Spotify streams vs YouTube views
-- Artist deep-dives (Billie Eilish, Drake, Kendrick Lamar) and top-track lookups by year
+- **Which quarter drives streams?** Highest quarterly contribution of the last 14 years: **Q1 2012**.
+- **Which platform has the most total engagement?** **TikTok views lead** across release years, ahead of Spotify streams and YouTube views; Apple/Pandora/Shazam trail far behind.
+- **When was the cross-platform peak?** Every platform peaked on tracks released in **2018**.
+- Explicit vs non-explicit performance in the top-20; album vs single distribution (Spotify vs YouTube); artist release patterns (Drake, Kendrick Lamar, Billie Eilish); top track per year (2000 vs 2020) and more.
 
 ## Sample visualizations
 
-2018 vs 2024 cross-platform engagement:
-
 ![2018 vs 2024](figures/platform_2018_vs_2024.png)
-
-Total engagement per platform over time:
 
 ![Engagement by year](figures/total_engagement_by_year.png)
 
-Explicit share of top-20 tracks:
-
 ![Explicit share](figures/explicit_share_top20.png)
 
-## Repository contents
+## Method
 
-- `spotify_artists_analysis.ipynb` — scraping, cleaning, merging, and all visualizations (outputs preserved).
-
-## Running
+Scraping (multiple kworb pages) → cleaning/type coercion → merge on artist → aggregation and statistical comparison → visualization (histograms, line plots, pie charts, scatter plots).
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook spotify_artists_analysis.ipynb
 ```
-
-Note: analyses re-scrape live pages, so numbers will differ from the preserved outputs.
+Note: re-running re-scrapes live pages, so current numbers will differ from the preserved outputs.
