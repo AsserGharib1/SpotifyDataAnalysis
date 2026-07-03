@@ -1,7 +1,9 @@
-pandas
-numpy
-requests
-beautifulsoup4
-html5lib
-matplotlib
-scipy
+# Version ranges match the APIs used in this project (developed 2025-2026).
+# Lower bounds are required, upper caps guard against breaking major releases.
+pandas>=2.0,<3
+numpy>=1.26,<3
+requests>=2.31,<3
+beautifulsoup4>=4.12,<5
+html5lib>=1.1
+matplotlib>=3.8,<4
+scipy>=1.11,<2
